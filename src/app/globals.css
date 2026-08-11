@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --color-page: #f6efe7;
+  --color-surface: #fffdf8;
+  --color-border: #dbc7ae;
+  --color-ink: #2f241d;
+  --color-ink-muted: #6f5d4d;
+  --color-navy: #4e3422;
+  --color-navy-dark: #2d1e14;
+
+  --color-critical: #8c2f2f;
+  --color-critical-bg: #f9ece9;
+  --color-high: #a85c2c;
+  --color-high-bg: #f8eee3;
+  --color-medium: #8f6a2f;
+  --color-medium-bg: #f8f0dc;
+  --color-low: #43634b;
+  --color-low-bg: #edf4ea;
+}
+
+@theme inline {
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-navy: var(--color-navy);
+  --color-navy-dark: var(--color-navy-dark);
+
+  --color-critical: var(--color-critical);
+  --color-critical-bg: var(--color-critical-bg);
+  --color-high: var(--color-high);
+  --color-high-bg: var(--color-high-bg);
+  --color-medium: var(--color-medium);
+  --color-medium-bg: var(--color-medium-bg);
+  --color-low: var(--color-low);
+  --color-low-bg: var(--color-low-bg);
+
+  --font-display: var(--font-source-serif);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(129, 88, 54, 0.16), transparent 28%),
+    linear-gradient(135deg, #f8efe7 0%, #f3e8da 100%);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(78, 52, 34, 0.18);
+  color: #2d1e14;
+}
