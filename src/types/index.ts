@@ -112,3 +112,27 @@ export interface PatentSearchResult {
   similarity: number; // 0-100
   overlapTags: string[];
 }
+
+// Wire format returned by /api/patents/search — `source` tells the UI whether
+// results came from the live USPTO API or the built-in sample set.
+export interface PatentSearchResponse {
+  source: "uspto" | "sample";
+  results: PatentSearchResult[];
+  note?: string;
+}
+
+export interface LitigationCase {
+  id: string;
+  caseName: string;
+  court: string;
+  dateFiled: string;
+  docketNumber: string;
+  url: string;
+}
+
+export interface LitigationSearchResponse {
+  source: "courtlistener" | "sample";
+  totalCount: number;
+  results: LitigationCase[];
+  note?: string;
+}
