@@ -6,13 +6,9 @@ import { MetricCard } from "@/components/metric-card";
 import { RiskChart } from "@/components/risk-chart";
 import { ipAssets } from "@/data/assets";
 import { getRiskLevel } from "@/lib/risk-score";
+import { countHighRiskAssets, getRiskDistribution } from "@/lib/risk-distribution";
 
-const riskDistribution = [
-  { name: "Critical" as const, value: 4, color: "#b42318" },
-  { name: "High" as const, value: 14, color: "#c2410c" },
-  { name: "Medium" as const, value: 37, color: "#a16207" },
-  { name: "Low" as const, value: 192, color: "#15803d" },
-];
+const riskDistribution = getRiskDistribution(ipAssets);
 
 export default function ReportsPage() {
   const [reportGenerated, setReportGenerated] = useState(false);
@@ -39,7 +35,7 @@ export default function ReportsPage() {
         <div className="grid gap-4 md:grid-cols-4">
           <MetricCard title="Total IP assets" value={ipAssets.length.toString()} description="Monitored within the platform" trend="+8%" accent="navy" />
           <MetricCard title="Total risk exposure" value="$47.3M" description="Estimated economic exposure" trend="+6%" accent="high" />
-          <MetricCard title="High-risk assets" value="6" description="Above 65/100" trend="+2" accent="critical" />
+          <MetricCard title="High-risk assets" value={countHighRiskAssets(ipAssets).toString()} description="Score 65/100 or higher" trend="+2" accent="critical" />
           <MetricCard title="Upcoming deadlines" value="12" description="In the next 30 days" trend="-1" accent="medium" />
         </div>
 
