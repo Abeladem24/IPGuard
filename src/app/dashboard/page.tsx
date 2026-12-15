@@ -7,19 +7,14 @@ import { MetricCard } from "@/components/metric-card";
 import { RiskChart } from "@/components/risk-chart";
 import { DataTable } from "@/components/data-table";
 import { ipAssets } from "@/data/assets";
-import { getRiskLevel } from "@/lib/risk-score";
+import { countHighRiskAssets, getRiskDistribution } from "@/lib/risk-distribution";
 import { RiskLevel } from "@/types";
 
-const riskDistribution = [
-  { name: "Critical" as const, value: 4, color: "#b42318" },
-  { name: "High" as const, value: 14, color: "#c2410c" },
-  { name: "Medium" as const, value: 37, color: "#a16207" },
-  { name: "Low" as const, value: 192, color: "#15803d" },
-];
+const riskDistribution = getRiskDistribution(ipAssets);
 
 export default function DashboardPage() {
   const [activeRiskLevel, setActiveRiskLevel] = useState<RiskLevel | null>(null);
-  const highRiskAssets = ipAssets.filter((asset) => getRiskLevel(asset.riskScore) === "High" || getRiskLevel(asset.riskScore) === "Critical").length;
+  const highRiskAssets = countHighRiskAssets(ipAssets);
 
   return (
     <AppShell>
